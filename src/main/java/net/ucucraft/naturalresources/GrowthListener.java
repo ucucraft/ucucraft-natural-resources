@@ -98,7 +98,8 @@ public final class GrowthListener implements Listener {
         Plant plant = r.plant(grown);
         if (plant == null) plant = r.plant(source);
         if (plant == null) return false;
-        return denied(r.growth(plant, block), r.kindredSpeed());
+        Growth growth = r.growth(plant, block);
+        return denied(growth, share(r, growth, block));
     }
 
     @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
@@ -108,8 +109,9 @@ public final class GrowthListener implements Listener {
         if (event.isFromBonemeal() || !r.governs(at.getWorld()) || fromBonemeal(at)) return;
         Plant plant = r.plant(at.getType());
         if (plant == null) return;
-        double s = r.kindredSpeed();
-        if (denied(r.growth(plant, at), s / (2 - s))) event.setCancelled(true);
+        Growth growth = r.growth(plant, at);
+        double s = share(r, growth, at);
+        if (denied(growth, s / (2 - s))) event.setCancelled(true);
     }
 
     // Bone meal
@@ -121,7 +123,8 @@ public final class GrowthListener implements Listener {
         if (!r.governs(block.getWorld())) return;
         Plant plant = r.plant(block.getType());
         if (plant != null) {
-            if (denied(r.growth(plant, block), r.kindredSpeed())) event.setCancelled(true);
+            Growth growth = r.growth(plant, block);
+            if (denied(growth, share(r, growth, block))) event.setCancelled(true);
             return;
         }
         // Grass and similar: drop the ruled flowers that may not grow where they land.
@@ -130,6 +133,11 @@ public final class GrowthListener implements Listener {
             return placed != null && denied(r.growth(placed, state.getX(), state.getY(), state.getZ()), r.kindredSpeed());
         });
         if (thinned && event.getBlocks().isEmpty()) event.setCancelled(true);
+    }
+
+    /** The kindred chance at a block: the configured one, or more where a country's Seed Reliquary raises it. */
+    private static double share(Rules r, Growth growth, Block block) {
+        return growth == Growth.KINDRED ? Math.max(r.kindredSpeed(), CountryRelics.kindred(block.getLocation())) : r.kindredSpeed();
     }
 
     private static boolean denied(Growth growth, double share) {

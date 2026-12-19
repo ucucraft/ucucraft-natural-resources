@@ -30,3 +30,10 @@ From the README's "Not yet verified on a live server":
 - [ ] `/growth` names the right region, belt and verdicts at Heartland centre (X 312, Z −299)
 - [ ] Bone meal in a denied spot is refused and not used up
 - [ ] Mushrooms deeper than `surface-depth` grow normally
+
+### Seed Reliquary growth
+
+**Kind:** Needs testing · **Environment:** server with Countries and a Seed Reliquary in a country shrine
+
+- [ ] Kindred plants (crops, saplings, bone meal) in the country's claims grow at 50% (37.5% at half strength) instead of the configured 25%
+- [ ] Native plants still always grow, and blocked ones never do
