@@ -31,7 +31,7 @@ From the README's "Not yet verified on a live server":
 - [ ] Bone meal in a denied spot is refused and not used up
 - [ ] Mushrooms deeper than `surface-depth` grow normally
 
-### Seed Reliquary growth
+### Seed Reliquary growth · #5
 
 **Kind:** Needs testing · **Environment:** server with Countries and a Seed Reliquary in a country shrine
 
