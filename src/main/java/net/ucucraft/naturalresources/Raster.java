@@ -12,6 +12,9 @@ import java.util.zip.GZIPInputStream;
  * (3 bits) and surface height in 3-block steps (7 bits).
  */
 public final class Raster {
+    /** Belt.values() copies the array on every call; this lookup runs many times a tick. */
+    private static final Belt[] BELTS = Belt.values();
+
     private static final int MAGIC = 0x4E525253, FORMAT = 1;
     /** Water with no land nearby: belt rule only. */
     public static final int NONE = 62;
@@ -61,7 +64,7 @@ public final class Raster {
     }
 
     public Belt belt(int x, int z) {
-        return Belt.values()[code(x, z) >> 6 & 7];
+        return BELTS[code(x, z) >> 6 & 7];
     }
 
     /** Approximate surface height of the generated terrain (open water: sea floor). */

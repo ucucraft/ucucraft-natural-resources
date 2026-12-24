@@ -6,8 +6,11 @@ import java.util.Locale;
 public enum Belt {
     POLAR, SUBARCTIC, BOREAL, COOL_TEMPERATE, TEMPERATE, WARM_TEMPERATE, SUBTROPICAL, TROPICAL;
 
+    /** Computed once: Weather asks for it many times a tick through ClimateMap.column. */
+    private final String key = name().toLowerCase(Locale.ROOT);
+
     public String key() {
-        return name().toLowerCase(Locale.ROOT);
+        return key;
     }
 
     public String displayName() {
