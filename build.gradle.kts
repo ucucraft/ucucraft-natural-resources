@@ -12,8 +12,8 @@ repositories {
 }
 
 dependencies {
-    compileOnly("io.papermc.paper:paper-api:26.4.build.61-alpha")
-    testImplementation("io.papermc.paper:paper-api:26.4.build.61-alpha")
+    compileOnly("io.papermc.paper:paper-api:26.4.1.build.90-beta")
+    testImplementation("io.papermc.paper:paper-api:26.4.1.build.90-beta")
     testImplementation("org.junit.jupiter:junit-jupiter:5.11.4")
     testRuntimeOnly("org.junit.platform:junit-platform-launcher")
 }
@@ -40,6 +40,6 @@ tasks {
         maxHeapSize = "1G"
     }
     runServer {
-        minecraftVersion("26.4")
+        minecraftVersion("26.4.1")
     }
 }
