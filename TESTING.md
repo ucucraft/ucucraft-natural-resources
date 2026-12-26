@@ -4,11 +4,7 @@ This file feeds the repo's GitHub issues. Each `###` entry under **Known bugs** 
 
 ## Known bugs
 
-### Can't run on the current Fabric servers · #2
-
-The Sundered Sea servers documented in the map repo run Fabric, and this Paper plugin can't load there. Moving to Paper means pregenerating every reachable chunk with the Fabric worldgen first, because Paper has no Sundered Sea generator. `tools/pregenerate.py` covers the authored rectangle but not the sea band past the edge.
-
-- Decide whether the live world moves to Paper, and pregenerate the sea band too before switching.
+None known.
 
 ## To test
 
